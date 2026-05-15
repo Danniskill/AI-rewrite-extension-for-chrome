@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "Ollama Rewriter",
+    "version": "1.0",
+    "description": "Rewrite text using Ollama",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*",
+        "http://localhost:11434/*",
+        "http://127.0.0.1:11434/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.facebook.com/*",
+                "*://*.messenger.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ]
+        }
+    ],
+    "options_page": "options.html",
+    "action": {
+        "default_title": "Cài đặt Ollama Rewriter",
+        "default_popup": "options.html"
+    }
+}

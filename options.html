@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Ollama Rewriter Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      padding: 16px;
+      margin: 0;
+      width: 320px;
+      color: #333;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #0084ff;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    textarea {
+      height: 120px;
+      resize: vertical;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #0084ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #0073e6;
+    }
+    .status {
+      margin-top: 10px;
+      color: #00a400;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+      font-weight: 600;
+    }
+    .note {
+      font-size: 12px;
+      color: #666;
+      margin-top: 16px;
+      line-height: 1.4;
+      background: #f9f9f9;
+      padding: 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>✨ Ollama Rewriter</h2>
+  
+  <div class="form-group">
+    <label for="modelName">Tên model Ollama:</label>
+    <input type="text" id="modelName" placeholder="VD: gemma:4b hoặc gemma" />
+  </div>
+
+  <div class="form-group">
+    <label for="promptTemplate">Prompt Template:</label>
+    <textarea id="promptTemplate" placeholder="Sử dụng {text} để đại diện cho đoạn bôi đen..."></textarea>
+  </div>
+  
+  <button id="saveBtn">Lưu cài đặt</button>
+  <div id="status" class="status">Đã lưu thành công!</div>
+
+  <div class="note">
+    <strong>Lưu ý:</strong> Đảm bảo Ollama đang chạy. Nếu dùng Windows/Mac, nó thường mở sẵn cổng 11434. 
+    Lưu ý biến môi trường OLLAMA_ORIGINS="*" nếu gặp lỗi kết nối.
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
